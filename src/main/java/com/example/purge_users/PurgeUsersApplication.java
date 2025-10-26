@@ -15,8 +15,9 @@ public class PurgeUsersApplication {
     @Autowired
     private UsersDao usersDao;
     
-    public PurgeUsersApplication () {
-    	showUsers();
+    public PurgeUsersApplication (UsersDao usersDao) {
+		this.usersDao = usersDao;
+		showUsers();
     }
     
     public void showUsers() {
@@ -26,6 +27,7 @@ public class PurgeUsersApplication {
 				 Users user= users.get();
 				 System.out.println(user.getEmail());
 			 }
+
 
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
